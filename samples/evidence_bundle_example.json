@@ -1,0 +1,24 @@
+{
+  "_note": "SYNTHETIC example of the per-cluster evidence bundle sent to the LLM",
+  "cluster_id": "C02",
+  "failure_count": 14,
+  "signature": "NoSuchElementException | accessibility id 'login_btn'",
+  "failed_step": "Login helper: tap login",
+  "rerun_result": "14/14 failed",
+  "pass_history_last_5_builds": "PPPPP (all tests)",
+  "sample_test_source": "fun login(user: String) {\n  driver.findElement(AppiumBy.accessibilityId(\"login_btn\")).click()\n}",
+  "sample_stack_top": "at LoginPage.login(LoginPage.kt:31)",
+  "ui_hierarchy_excerpt": "<XCUIElementTypeButton name=\"sign_in_btn\" label=\"Sign in\" visible=\"true\"/>",
+  "app_diff_since_last_green": "LoginView.swift: accessibilityIdentifier(\"login_btn\") -> accessibilityIdentifier(\"sign_in_btn\")",
+  "test_repo_diff_since_last_green": "none",
+  "expected_verdict": {
+    "verdict": "script_issue",
+    "confidence": 0.97,
+    "evidence": [
+      "ui_hierarchy shows 'sign_in_btn'",
+      "app diff renamed identifier",
+      "no test repo change"
+    ],
+    "suggested_action": "Update LoginPage.kt locator to sign_in_btn (one fix clears 14 tests)"
+  }
+}
